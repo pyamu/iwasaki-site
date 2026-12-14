@@ -1,0 +1,10 @@
+bio: Insert bio here
+training:
+  - label: Medical school
+    detail: David Geffen School of Medicine at UCLA
+  - label: Internship
+    detail: Harbor-UCLA Medical Center
+  - label: Residency
+    detail: Henry Ford Hospital, Detroit
+  - label: Board certification
+    detail: Diplomate, American Board of Dermatology

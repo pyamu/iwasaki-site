@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" preserveAspectRatio="none">
+  <!-- the soft blue wash along the bottom of her business card -->
+  <defs>
+    <filter id="soft" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="softer" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9def2" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#b9def2" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#8cc7e8"/>
+    </linearGradient>
+  </defs>
+  <path filter="url(#soft)" fill="#dceff9" d="M-60 360 C 300 380, 700 300, 1060 220 S 1440 150, 1520 140 L 1520 700 L -60 700 Z"/>
+  <path filter="url(#soft)" fill="url(#deep)" d="M-60 470 C 320 470, 720 400, 1080 330 S 1420 260, 1520 250 L 1520 700 L -60 700 Z"/>
+  <path filter="url(#softer)" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="10" d="M-40 520 C 340 515, 760 450, 1120 370 S 1420 300, 1500 292"/>
+  <path filter="url(#softer)" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="5" d="M-40 575 C 380 565, 800 500, 1160 425 S 1430 360, 1500 352"/>
+  <path filter="url(#soft)" fill="#7fbfe4" fill-opacity="0.55" d="M-60 600 C 360 590, 760 540, 1120 470 S 1430 420, 1520 410 L 1520 700 L -60 700 Z"/>
+</svg>

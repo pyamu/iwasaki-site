@@ -1,0 +1,21 @@
+phone: (310) 373-0515
+fax: (310) 373-0516
+address: |-
+  Torrance Medical Plaza
+  3655 Lomita Blvd., Suite 221
+  Torrance, CA 90505
+location_note: We are located on the second floor of Torrance Medical Plaza.
+closed_note: The office and phone lines are closed from 12:00 to 1:30 pm.
+map_address: 3655 Lomita Blvd, Suite 221, Torrance, CA 90505
+hours:
+  - days: Monday – Thursday
+    times: |-
+      9:00 am – 12:00 pm
+      1:30 pm – 5:00 pm
+  - days: Friday – Sunday
+    times: Closed
+photos:
+  - image: /images/filler-office-1.jpg
+    caption: ""
+  - image: /images/filler-office-2.jpg
+    caption: ""

@@ -1,0 +1,844 @@
+/* Dr. Julie Iwasaki MD
+   Colors, type and spacing are written down in DESIGN.md. Change them here,
+   in :root, and the whole page follows. */
+
+:root {
+  --paper: #ffffff;
+  --sky: #e3f1fa;
+  --ink: #26323b;
+  --ink-soft: #55616b;
+  --blue: #1d78a8;
+  --blue-deep: #155f87;
+  --navy: #0e3a55;
+  --line: #d6e2ea;
+  /* the wordmark blue, shaded */
+  --blue-shade: linear-gradient(125deg, #2585b9 0%, #1d78a8 45%, #145d85 100%);
+
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+  --s7: 96px;
+
+  --wrap: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --round: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--s3);
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 var(--s2);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--blue-deep);
+}
+
+a[href^="tel:"] {
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--wrap), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -80px;
+  z-index: 10;
+  padding: var(--s1) var(--s2);
+  background: var(--blue);
+  color: #fff;
+}
+
+.skip:focus {
+  top: var(--s1);
+}
+
+/* holiday notices and the like, only when one is set */
+.notice {
+  background: var(--navy);
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice a {
+  color: #fff;
+}
+
+/* buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 1.5px solid var(--blue);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+}
+
+.btn-outline:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* on the blue band */
+.btn-light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--blue-deep);
+}
+
+.btn-light:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--blue-deep);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.8);
+  color: #fff;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* header */
+
+.site-header {
+  position: relative;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding-block: 18px;
+}
+
+.logo {
+  flex: none;
+}
+
+.logo img {
+  height: 56px;
+  width: auto;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 28px;
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.site-header nav a {
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header nav a:hover {
+  color: var(--blue);
+}
+
+.header-call {
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+/* only shown on smaller screens, and only when the script is there to work it */
+.menu-button {
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 15px/1 var(--sans);
+  cursor: pointer;
+}
+
+/* first screen: the blue band */
+
+/* white like her business card, with the same soft blue wave along the bottom */
+.hero {
+  /* the last strip of the wave fades into white so it doesn't end in a hard cut */
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) calc(100% - 44px), #fff) no-repeat,
+    #fff url("images/wave.svg") no-repeat center bottom / 100% 55%;
+}
+
+/* on the wave: solid white button and dark note text so both stay easy to read */
+.hero .btn-outline {
+  background: #fff;
+}
+
+.hero .btn-outline:hover {
+  background: var(--blue);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s6);
+  padding-block: 88px;
+}
+
+.hero-inner.has-photo {
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 80px;
+  padding-block: 72px 112px;
+}
+
+.hero h1 {
+  max-width: 13em;
+  font-size: 52px;
+  line-height: 1.1;
+}
+
+.lead {
+  max-width: 32em;
+  margin-top: var(--s3);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* with no headline, the introduction itself is the big text */
+.lead-big {
+  margin-top: 0;
+  max-width: 19em;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lead p {
+  margin: 0;
+}
+
+.accepting {
+  margin: var(--s2) 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--blue-deep);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: var(--s4) 0 var(--s3);
+}
+
+.hero-note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.portrait {
+  margin: 0;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* sections */
+
+.section {
+  padding-block: var(--s7);
+}
+
+.tint {
+  background: var(--sky);
+}
+
+/* plain blue text is a little faint on the tint, so links there use the deeper blue */
+.tint a:not(.btn) {
+  color: var(--blue-deep);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s5) var(--s7);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s5) var(--s7);
+}
+
+.section h2 {
+  font-size: 34px;
+  line-height: 1.15;
+}
+
+.section h2 {
+  margin-bottom: var(--s3);
+}
+
+.section h3 {
+  margin: 6px 0 var(--s2);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--blue-deep);
+}
+
+.split-side > :last-child,
+.split-main > :last-child,
+.pair > div > :last-child {
+  margin-bottom: 0;
+}
+
+.training {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3) var(--s5);
+  margin: 0;
+}
+
+.training div {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.training dt {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.training dd {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.forms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bring {
+  margin-top: var(--s3);
+}
+
+.plans {
+  columns: 2;
+  column-gap: var(--s4);
+  margin: 0 0 var(--s3);
+  padding-left: 1.1em;
+}
+
+.plans li::marker {
+  color: var(--blue);
+}
+
+.address {
+  margin-top: var(--s3);
+}
+
+.note {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.hours {
+  margin-bottom: var(--s3);
+  border-collapse: collapse;
+}
+
+.hours th,
+.hours td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.hours tr:first-child th,
+.hours tr:first-child td {
+  border-top: 1px solid var(--line);
+}
+
+.hours th {
+  padding-right: var(--s6);
+  font-weight: 500;
+}
+
+/* added by assets/site.js to today's row */
+.today {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blue-deep);
+}
+
+/* office photos and the map, under hours and location */
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s4);
+  margin-top: var(--s6);
+}
+
+.photos figure {
+  margin: 0;
+}
+
+.photos figure:only-child {
+  max-width: 584px;
+}
+
+.photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--round);
+}
+
+.photos figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.map {
+  position: relative;
+  height: 400px;
+  margin-top: var(--s4);
+  overflow: hidden;
+  border-radius: var(--round);
+  background: #e6edf2;
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* the whole map opens Google Maps */
+.map a {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--round);
+}
+
+.map a:focus-visible {
+  outline-offset: -4px;
+}
+
+/* footer */
+
+.site-footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: var(--s5);
+  align-items: start;
+  padding-block: var(--s6) var(--s5);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.footer-grid img {
+  height: 40px;
+  width: auto;
+}
+
+.footer-grid p {
+  margin: 0;
+}
+
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-block: var(--s3) var(--s5);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-base p {
+  margin: 0;
+}
+
+/* smaller screens */
+
+@media (max-width: 1100px) {
+  .site-header nav {
+    display: none;
+  }
+
+  .header-call {
+    margin-left: auto;
+  }
+
+  .has-menu .menu-button {
+    display: inline-flex;
+  }
+
+  .has-menu .site-header nav.open {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: var(--s1) var(--gutter) var(--s3);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    font-size: 18px;
+  }
+
+  .has-menu .site-header nav.open a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-inner.has-photo {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--s5);
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+}
+
+@media (max-width: 860px) {
+  .lead-big {
+    font-size: 30px;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .hero-inner,
+  .hero-inner.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+    padding-block: var(--s6);
+  }
+
+  .portrait {
+    max-width: 320px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .section {
+    padding-block: var(--s6);
+  }
+
+  .split,
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s5);
+  }
+
+  .section h2 {
+    font-size: 30px;
+  }
+
+  .map {
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* the stand-in photo only pushes the page down on a phone */
+  .portrait.is-filler {
+    display: none;
+  }
+
+  .training {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s2);
+  }
+
+  .plans {
+    columns: 1;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s3);
+  }
+
+  .footer-base {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 520px) {
+  .lead-big {
+    font-size: 26px;
+  }
+
+  .header-inner {
+    gap: 12px;
+    padding-block: 14px;
+  }
+
+  .logo img {
+    height: 36px;
+  }
+
+  .header-call {
+    display: none;
+  }
+
+  .has-menu .menu-button {
+    margin-left: auto;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+
+  .portrait {
+    max-width: 260px;
+  }
+
+  .section h2 {
+    font-size: 27px;
+  }
+
+  .hours,
+  .hours tbody,
+  .hours tr,
+  .hours th,
+  .hours td {
+    display: block;
+  }
+
+  .hours th {
+    padding: 12px 0 2px;
+    border-bottom: 0;
+  }
+
+  .hours td {
+    padding: 0 0 12px;
+  }
+
+  .hours tr:first-child td {
+    border-top: 0;
+  }
+
+  .hours tr:first-child {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .skip,
+  .site-header nav,
+  .header-call,
+  .menu-button,
+  .actions,
+  .portrait,
+  .photos,
+  .map,
+  .forms {
+    display: none;
+  }
+
+  body {
+    font-size: 11pt;
+  }
+
+  .hero {
+    background: none;
+    color: #000;
+  }
+
+  .hero h1,
+  .lead,
+  .accepting,
+  .hero-note {
+    color: #000;
+  }
+
+  .hero h1 {
+    font-size: 26pt;
+  }
+
+  .section,
+  .hero-inner {
+    padding-block: 16pt;
+  }
+
+  .tint,
+  .site-footer {
+    background: none;
+    color: #000;
+  }
+}

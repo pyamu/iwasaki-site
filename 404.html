@@ -1,0 +1,32 @@
+---
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found</title>
+  <link rel="icon" href="{{ '/images/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <img src="{{ '/images/logo.png' | relative_url }}" alt="{{ site.data.home.name }}" width="379" height="60">
+    </a>
+  </div>
+</header>
+<main class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1>Page not found</h1>
+      <p class="lead">There's nothing at this address.</p>
+      <p class="actions"><a class="btn btn-primary" href="{{ '/' | relative_url }}">Go to the home page</a></p>
+    </div>
+  </div>
+</main>
+</body>
+</html>
