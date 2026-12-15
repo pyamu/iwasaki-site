@@ -1,236 +1,100 @@
----
----
-{%- assign home = site.data.home -%}
-{%- assign about = site.data.about -%}
-{%- assign newpt = site.data.new_patients -%}
-{%- assign ins = site.data.insurance -%}
-{%- assign c = site.data.contact -%}
-{%- assign logo = home.logo | strip -%}
-{%- if logo == "" %}{% assign logo = "/images/logo.png" %}{% endif -%}
-{%- assign notice = home.notice | strip -%}
-{%- assign top_photo = home.photo | strip -%}
-{%- assign top_alt = home.photo_alt | strip -%}
-{%- assign fax = c.fax | strip -%}
-{%- assign note = c.location_note | strip -%}
-{%- assign closed_note = c.closed_note | strip -%}
-{%- assign headline = home.headline | markdownify | strip | remove: "<p>" | remove: "</p>" -%}
-{%- assign tel = c.phone | remove: "(" | remove: ")" | remove: "-" | remove: "." | remove: " " -%}
-{%- assign address_lines = c.address | strip | newline_to_br | strip_newlines | split: "<br />" -%}
-{%- assign map_q = c.map_address | strip -%}
-{%- if map_q == "" %}{% assign map_q = address_lines | join: ", " %}{% endif -%}
-{%- assign maps = map_q | url_encode | prepend: "https://www.google.com/maps/search/?api=1&query=" -%}
-{%- assign description = home.name | append: ", board-certified dermatologist at Torrance Medical Plaza in Torrance, CA. Office hours, directions, new patient forms and insurance." -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ home.name }} | Dermatology in Torrance, CA</title>
-  <meta name="description" content="{{ description }}">
+  <title>Dr. Julie Iwasaki, MD | Dermatology in Torrance, CA</title>
+  <meta name="description" content="Dr. Julie Iwasaki, MD, board-certified dermatologist at Torrance Medical Plaza in Torrance, CA. Office hours, directions, new patient forms and insurance.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ home.name }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:image" content="{{ '/images/social.png' | absolute_url }}">
+  <meta property="og:title" content="Dr. Julie Iwasaki, MD">
+  <meta property="og:description" content="Dr. Julie Iwasaki, MD, board-certified dermatologist at Torrance Medical Plaza in Torrance, CA. Office hours, directions, new patient forms and insurance.">
+  <meta property="og:image" content="https://julieiwasakidermatology.com/images/social.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#1d78a8">
-  <link rel="icon" href="{{ '/images/favicon.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/images/apple-touch-icon.png' | relative_url }}">
+  <link rel="icon" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
-  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to the main content</a>
+  <style>/* Dr. Julie Iwasaki MD
+   Colors, type and spacing are written down in DESIGN.md. Change them here,
+   in :root, and the whole page follows. */
 
-{%- if notice != "" %}
-<div class="notice">
-  <div class="wrap">{{ notice | markdownify | strip }}</div>
-</div>
-{%- endif %}
+:root {
+  --paper: #ffffff;
+  --sky: #e3f1fa;
+  --ink: #26323b;
+  --ink-soft: #55616b;
+  --blue: #1d78a8;
+  --blue-deep: #155f87;
+  --navy: #0e3a55;
+  --line: #d6e2ea;
+  /* the wordmark blue, shaded */
+  --blue-shade: linear-gradient(125deg, #2585b9 0%, #1d78a8 45%, #145d85 100%);
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="logo" href="{{ '/' | relative_url }}">
-      <img src="{{ logo | relative_url }}" alt="{{ home.name }}, {{ home.specialty }}" width="379" height="60">
-    </a>
-    <nav id="site-nav" aria-label="On this page">
-      <a href="#about">About</a>
-      <a href="#new-patients">New patients</a>
-      <a href="#insurance">Insurance</a>
-      <a href="#visit">Hours and location</a>
-    </nav>
-    <a class="btn btn-primary header-call" href="tel:+1{{ tel }}">Call {{ c.phone }}</a>
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-  </div>
-</header>
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 
-<main id="main">
-  <section class="hero">
-    <div class="wrap hero-inner{% if top_photo != "" %} has-photo{% endif %}">
-      <div class="hero-text">
-        {%- if headline != "" %}
-        <h1>{{ headline }}</h1>
-        <div class="lead">
-        {%- else %}
-        <h1 class="sr-only">{{ home.name }}, {{ home.specialty }}</h1>
-        <div class="lead lead-big">
-        {%- endif %}
-          {{ home.intro | markdownify | strip }}
-        </div>
-        {%- if home.accepting %}
-        <p class="accepting">Now accepting new patients</p>
-        {%- endif %}
-        <p class="actions">
-          <a class="btn btn-primary" href="tel:+1{{ tel }}">Call {{ c.phone }}</a>
-          <a class="btn btn-outline" href="#new-patients">New patient forms</a>
-        </p>
-        {%- if closed_note != "" %}
-        <p class="hero-note">{{ closed_note }}</p>
-        {%- endif %}
-      </div>
-      {%- if top_photo != "" %}
-      <figure class="portrait{% if top_photo contains "filler" %} is-filler{% endif %}">
-        <img src="{{ top_photo | relative_url }}" alt="{{ top_alt | escape }}" width="980" height="1225" fetchpriority="high">
-      </figure>
-      {%- endif %}
-    </div>
-  </section>
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 48px;
+  --s6: 64px;
+  --s7: 96px;
 
-  <section id="about" class="section">
-    <div class="wrap split">
-      <div class="split-side">
-        <h2>About Dr. Iwasaki</h2>
-        {{ about.bio | markdownify | strip }}
-      </div>
-      {%- if about.training.size > 0 %}
-      <div class="split-main">
-        <h3>Education and training</h3>
-        <dl class="training">
-          {%- for item in about.training %}
-          <div>
-            <dt>{{ item.label }}</dt>
-            <dd>{{ item.detail }}</dd>
-          </div>
-          {%- endfor %}
-        </dl>
-      </div>
-      {%- endif %}
-    </div>
-  </section>
+  --wrap: 1200px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --round: 16px;
+}
 
-  <section id="new-patients" class="section tint">
-    <div class="wrap pair">
-      <div>
-        <h2>New patients</h2>
-        {%- if newpt.forms.size > 0 %}
-        {{ newpt.text | markdownify | strip }}
-        <ul class="forms">
-          {%- for form in newpt.forms %}
-          {%- assign pdf = form.file | strip %}
-          {%- if pdf != "" %}
-          <li><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ form.label | default: "New patient forms" }} (PDF)</a></li>
-          {%- endif %}
-          {%- endfor %}
-        </ul>
-        {%- else %}
-        <p>Please come a few minutes early to your first appointment to fill out your new patient forms.</p>
-        {%- endif %}
-        {%- if newpt.bring.size > 0 %}
-        <p class="bring">Please bring
-          {%- for item in newpt.bring %}
-          {%- if forloop.first %} {% elsif forloop.last %} and {% else %}, {% endif %}{{ item | strip }}
-          {%- endfor %}.</p>
-        {%- endif %}
-      </div>
-      <div id="insurance">
-        <h2>Insurance</h2>
-        {{ ins.text | markdownify | strip }}
-        {%- if ins.plans.size > 0 %}
-        <ul class="plans">
-          {%- for plan in ins.plans %}
-          <li>{{ plan }}</li>
-          {%- endfor %}
-        </ul>
-        {%- endif %}
-        <p>Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a></p>
-      </div>
-    </div>
-  </section>
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  <section id="visit" class="section">
-    <div class="wrap split">
-      <div class="split-side">
-        <h2>Hours and location</h2>
-        <p>To make an appointment, call <a href="tel:+1{{ tel }}">{{ c.phone }}</a>.</p>
-        <p class="address">{{ address_lines | join: "<br>" }}</p>
-        {%- if note != "" %}
-        <p class="note">{{ note }}</p>
-        {%- endif %}
-        {%- if fax != "" %}
-        <p>Fax {{ fax }}</p>
-        {%- endif %}
-        <p><a class="btn btn-outline" href="{{ maps }}" target="_blank" rel="noopener">Get directions</a></p>
-      </div>
-      <div class="split-main">
-        <h3>Office hours</h3>
-        <table class="hours" data-hours>
-          <tbody>
-          {%- for row in c.hours %}
-          {%- assign times = row.times | strip | newline_to_br | strip_newlines | split: "<br />" %}
-            <tr data-days="{{ row.days | escape }}">
-              <th scope="row">{{ row.days }}</th>
-              <td>{{ times | join: "<br>" }}</td>
-            </tr>
-          {%- endfor %}
-          </tbody>
-        </table>
-        {%- if closed_note != "" %}
-        <p class="note">{{ closed_note }}</p>
-        {%- endif %}
-      </div>
-    </div>
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--s3);
+}
 
-    {%- if c.photos.size > 0 %}
-    <div class="wrap photos">
-      {%- for item in c.photos %}
-      {%- assign img = item.image | strip %}
-      {%- assign cap = item.caption | strip %}
-      {%- if img != "" %}
-      <figure>
-        <img src="{{ img | relative_url }}" alt="{{ cap | escape }}" width="1008" height="672" loading="lazy">
-        {%- if cap != "" %}
-        <figcaption>{{ cap }}</figcaption>
-        {%- endif %}
-      </figure>
-      {%- endif %}
-      {%- endfor %}
-    </div>
-    {%- endif %}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
 
-    <div class="wrap map">
-      <iframe src="https://www.google.com/maps?q={{ map_q | url_encode }}&output=embed" title="Map of the office" loading="lazy" tabindex="-1"></iframe>
-      <a href="{{ maps }}" target="_blank" rel="noopener" aria-label="Open the office in Google Maps"></a>
-    </div>
-  </section>
-</main>
+img {
+  display: block;
+  max-width: 100%;
+}
 
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <img src="{{ '/images/logo-white.png' | relative_url }}" alt="{{ home.name }}" width="253" height="40">
-    <p>
-      Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a>
-      {%- if fax != "" %}<br>
-      Fax {{ fax }}
-      {%- endif %}
-    </p>
-  </div>
-  <div class="wrap footer-base">
-    <p>&copy; {{ site.time | date: "%Y" }} {{ home.name }}</p>
-    <p>Last updated {{ site.time | date: "%B %-d, %Y" }}</p>
-  </div>
-</footer>
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
 
-</body>
-</html>
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0 0 var(--s2);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}... (582 KB left)
