@@ -1,5 +1,7 @@
 text: Please fill out the forms and bring a copy to your appointment.
-forms: []
+forms:
+  - label: New patient forms
+    file: /forms/new-patient-forms.pdf
 bring:
   - your photo ID
   - your insurance card

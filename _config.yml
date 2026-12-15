@@ -1,4 +1,8 @@
 timezone: America/Los_Angeles
+# While the site lives at pyamu.github.io/iwasaki-site, these two lines are needed.
+# When her own domain is connected, delete the baseurl line and change url to her domain.
+url: "https://pyamu.github.io"
+baseurl: "/iwasaki-site"
 exclude:
   - README.md
   - DESIGN.md
