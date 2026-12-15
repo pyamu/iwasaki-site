@@ -1,0 +1,58 @@
+media:
+  input: images
+  output: /images
+content:
+  - name: about
+    type: file
+    path: _data/about.yml
+    fields:
+      - name: bio
+        type: text
+      - name: training
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: detail
+            type: string
+  - name: home
+    type: file
+    path: _data/home.yml
+    fields:
+      - name: name
+        type: string
+      - name: specialty
+        type: string
+      - name: logo
+        type: image
+      - name: photo
+        type: image
+      - name: photo_alt
+        type: string
+      - name: notice
+        type: string
+      - name: headline
+        type: string
+      - name: intro
+        type: text
+      - name: accepting
+        type: boolean
+  - name: new-patients
+    type: file
+    path: _data/new_patients.yml
+    fields:
+      - name: text
+        type: text
+      - name: forms
+        type: string
+        list: true
+      - name: bring
+        type: string
+        list: true
+  - name: contact
+    type: file
+    path: _data/contact.yml
+  - name: insurance
+    type: file
+    path: _data/insurance.yml
