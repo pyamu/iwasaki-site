@@ -41,12 +41,6 @@ content:
       - name: accepting
         label: Show the "Accepting new patients" line
         type: boolean
-      - name: logo
-        label: Logo
-        type: image
-        options:
-          media: images
-        description: J logo file
 
   - name: about
     label: About Dr. Iwasaki
@@ -90,7 +84,7 @@ content:
           collapsible:
             collapsed: false
             summary: '{label}'
-        description: Each file upload becomes its own button on the site. Patients click it to open PDF. 
+        description: Each file upload becomes its own button on the site. Patients click it to open PDF.
         fields:
           - name: label
             label: Button text
@@ -163,4 +157,4 @@ content:
       - name: map_address
         label: Address for the map
         type: string
-        description: What the map and the "Open in Google Maps" link search for. 
+        description: What the map and the "Open in Google Maps" link search for.
