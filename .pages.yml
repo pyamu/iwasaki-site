@@ -22,7 +22,7 @@ content:
       - name: notice
         label: Notice
         type: string
-        description: Shows in a blue bar across the very top of the page, for things like holiday closures. Leave it empty to hide the bar.
+        description: Shows in a blue bar across the very top of the page, for things like holiday closures. If you leave it empty it will not show the bar, so leave it empty unless there are closures
       - name: name
         label: Name
         type: string
@@ -33,7 +33,7 @@ content:
       - name: headline
         label: Big headline
         type: string
-        description: Optional. Leave it empty to show the introduction as the big text at the top.
+        description: Optional!!! Leave it empty to show the introduction as the big text at the top.
       - name: intro
         label: Short introduction
         type: rich-text
@@ -46,7 +46,7 @@ content:
         type: image
         options:
           media: images
-        description: Her full logo, the J with her name. It shows at the top left of the page.
+        description: J logo file
 
   - name: about
     label: About Dr. Iwasaki
@@ -64,7 +64,7 @@ content:
           collapsible:
             collapsed: false
             summary: '{label}'
-        description: Each entry is one row of the Education and training list, like Residency / Henry Ford Hospital, Detroit.
+        description: Each entry is one row of the Education and training list.
         fields:
           - name: label
             label: Label
@@ -90,7 +90,7 @@ content:
           collapsible:
             collapsed: false
             summary: '{label}'
-        description: Each form becomes its own button on the site. Patients click it to open the PDF and print it.
+        description: Each file upload becomes its own button on the site. Patients click it to open PDF. 
         fields:
           - name: label
             label: Button text
@@ -105,7 +105,7 @@ content:
         label: Please bring
         type: string
         list: true
-        description: Each item finishes the sentence "Please bring ...", like "your photo ID". The site adds the commas and the "and".
+        description: Each item name finishes the sentence "Please bring ...", like "your photo ID". The site adds the commas and the "and".
 
   - name: insurance
     label: Insurance
@@ -120,7 +120,7 @@ content:
         label: Insurance plans accepted
         type: string
         list: true
-        description: Optional. One plan per line. The list only shows on the site once something is in it.
+        description: Optional, list one plan per line. The list only shows on the site once something is in it.
 
   - name: contact
     label: Hours and location
@@ -163,4 +163,4 @@ content:
       - name: map_address
         label: Address for the map
         type: string
-        description: What the map and the "Open in Google Maps" link search for. Street address only works best.
+        description: What the map and the "Open in Google Maps" link search for. 
