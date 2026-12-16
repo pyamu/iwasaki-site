@@ -22,7 +22,7 @@ content:
       - name: notice
         label: Notice
         type: string
-        description: Shows in a blue bar across the very top of the page, for things like holiday closures. If you leave it empty it will not show the bar, so leave it empty unless there are closures
+        description: Shows in a blue bar across the very top of the page. It can be used for things like holiday closures and updated hours or emergency notices... If you leave it empty it will not show the bar, so leave it empty unless there are notices you want posted on the website. Make sure you delete/make it blank again eventually, or else the notice will stay on indefinitely.
       - name: name
         label: Name
         type: string
@@ -37,7 +37,7 @@ content:
       - name: intro
         label: Short introduction
         type: rich-text
-        description: A sentence or two at the top of the page, shown large when there's no headline. The call button and the forms link are added under it automatically. Office hours and the address show in a box beside it.
+        description: Type in the bio you want for the main page. Office hours and the address are shown in a box beside it.
       - name: accepting
         label: Show the "Accepting new patients" line
         type: boolean
@@ -95,7 +95,7 @@ content:
           - name: label
             label: Button text
             type: string
-            description: For example "New patient registration" or "Medical history".
+            description: Eg... "New patient registration" or "Medical history".
           - name: file
             label: PDF
             type: file
@@ -105,7 +105,7 @@ content:
         label: Please bring
         type: string
         list: true
-        description: Each item name finishes the sentence "Please bring ...", like "your photo ID". The site adds the commas and the "and".
+        description: Each item name finishes the sentence "Please bring ...", like "your photo ID". It's set up so that it automatically adds the commas and the "and."
 
   - name: insurance
     label: Insurance
@@ -120,7 +120,7 @@ content:
         label: Insurance plans accepted
         type: string
         list: true
-        description: Optional, list one plan per line. The list only shows on the site once something is in it.
+        description: Optional, if you do want to list accepted insurances, you can list one plan per line by name. The list only shows up on the site once something is in it, so if you don't want to use it, keep it blank.
 
   - name: contact
     label: Hours and location
@@ -142,7 +142,7 @@ content:
           - name: times
             label: Hours
             type: text
-            description: Put each time range on its own line, or just write Closed.
+            description: Just make sure you put each time range on its own line, or just write Closed.
       - name: phone
         label: Phone
         type: string
@@ -152,14 +152,14 @@ content:
       - name: address
         label: Address
         type: text
-        description: One line per row, like on an envelope. The map uses this address too.
+        description: One line per row.
       - name: location_note
         label: Note under the address
         type: string
       - name: closed_note
         label: Midday closure note
         type: string
-        description: Shows under the call button at the top and under the office hours. Leave it empty to hide it.
+        description: Shows under the call button at the top and under the office hours. Leave it empty if you want to hide it, otherwise add text.
       - name: map_address
         label: Address for the map
         type: string
