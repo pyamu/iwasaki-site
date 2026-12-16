@@ -4,9 +4,9 @@ One page for Dr. Julie Iwasaki's patients: call the office, find it, print the n
 
 ## Direction
 
-Friendly and local, like the community health sites of the South Bay (Richstone Family Center, NAMI South Bay): real photos, color blocks, rounded buttons and plain, warm words. Every color comes from her logo and business card: the wordmark blue for buttons and links, the soft blue wave from the bottom of her card across the top of the page, a pale tint of that wave, and a deep navy footer. The silver of the J stays in the logo only.
+Friendly and local, like the community health sites of the South Bay (Richstone Family Center, NAMI South Bay): color blocks, rounded buttons and plain, warm words. Every color comes from her logo and business card: the wordmark blue for buttons and links, the soft blue wave from the bottom of her card across the top of the page, a pale tint of that wave, and a deep navy footer. The silver of the J stays in the logo only.
 
-Real practice-site habits it keeps: the phone number at the top, a plain row of links, her portrait in the first screen, an address block with phone and fax, a map, and a short footer with the phone number.
+Real practice-site habits it keeps: the phone number at the top, a plain row of links, office hours and the address in the first screen, an address block with phone and fax, a map, and a short footer with the phone number.
 
 ## Color
 
@@ -45,17 +45,14 @@ Headings are tightened slightly (letter spacing −0.02em). Sentence case everyw
 Steps of 8px: 8, 16, 24, 32, 48, 64, 96. The page is at most 1200px wide. Sections are 96px tall at the top and bottom (64px on phones).
 
 1. White header: logo, links, a blue "Call" button, and a thin gray line under it.
-2. Blue band: headline, introduction, "Now accepting new patients", the call and forms buttons, the lunch closure note; her portrait in a white frame on the right.
+2. White top section with the soft blue wave: headline, introduction, "Now accepting new patients", the call and forms buttons, the lunch closure note; a white card on the right with the office hours, address and a directions link.
 3. About, on white: heading and bio on the left, education and training on the right.
 4. New patients and Insurance, side by side on the pale blue band.
-5. Hours and location, on white: address and directions on the left, the hours table on the right, then the office photos and the map.
+5. Hours and location, on white: address and directions on the left, the hours table on the right, then the map.
 6. Navy footer: white logo, phone and fax, then the copyright and the date of the last update.
 
-Section headings are plain, with no decoration under them. Buttons are fully rounded. Photos and the map have rounded corners and no frame or shadow. The full call button appears only in the header and the first screen; elsewhere the number is a plain link. On phones, the filler photo in the portrait spot is hidden until her real headshot replaces it.
+Section headings are plain, with no decoration under them. Buttons are fully rounded. The hours card and the map have rounded corners and no shadow. The full call button appears only in the header and the first screen; elsewhere the number is a plain link.
 
 ## Photos
 
-- Headshot: taller than wide, in the frame on the blue band. Until it's ready, a filler photo of the Palos Verdes coast holds the spot. Never a stock photo of a person standing in for her.
-- Office photos: two or three wide photos above the map. Right now two stock fillers.
-- The fillers are free photos from Unsplash (credits in README.md).
-- No icons or illustrations.
+The site has no photos: no headshot and no office pictures. The logo carries the look.

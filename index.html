@@ -8,8 +8,6 @@
 {%- assign logo = home.logo | strip -%}
 {%- if logo == "" %}{% assign logo = "/images/logo.png" %}{% endif -%}
 {%- assign notice = home.notice | strip -%}
-{%- assign top_photo = home.photo | strip -%}
-{%- assign top_alt = home.photo_alt | strip -%}
 {%- assign fax = c.fax | strip -%}
 {%- assign note = c.location_note | strip -%}
 {%- assign closed_note = c.closed_note | strip -%}
@@ -53,7 +51,7 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="logo" href="{{ '/' | relative_url }}">
-      <img src="{{ logo | relative_url }}" alt="{{ home.name }}, {{ home.specialty }}" width="379" height="60">
+      <img src="{{ logo | relative_url }}" alt="{{ home.name }}, {{ home.specialty }}" width="336" height="60">
     </a>
     <nav id="site-nav" aria-label="On this page">
       <a href="#about">About</a>
@@ -68,7 +66,7 @@
 
 <main id="main">
   <section class="hero">
-    <div class="wrap hero-inner{% if top_photo != "" %} has-photo{% endif %}">
+    <div class="wrap hero-inner">
       <div class="hero-text">
         {%- if headline != "" %}
         <h1>{{ headline }}</h1>
@@ -90,11 +88,21 @@
         <p class="hero-note">{{ closed_note }}</p>
         {%- endif %}
       </div>
-      {%- if top_photo != "" %}
-      <figure class="portrait{% if top_photo contains "filler" %} is-filler{% endif %}">
-        <img src="{{ top_photo | relative_url }}" alt="{{ top_alt | escape }}" width="980" height="1225" fetchpriority="high">
-      </figure>
-      {%- endif %}
+      <aside class="visit-card" aria-label="Office hours and address">
+        <h2>Office hours</h2>
+        <dl class="card-hours">
+          {%- for row in c.hours %}
+          {%- assign times = row.times | strip | newline_to_br | strip_newlines | split: "<br />" %}
+          <div>
+            <dt>{{ row.days }}</dt>
+            <dd>{{ times | join: "<br>" }}</dd>
+          </div>
+          {%- endfor %}
+        </dl>
+        <h2>Address</h2>
+        <p>{{ address_lines | join: "<br>" }}</p>
+        <p><a href="{{ maps }}" target="_blank" rel="noopener">Get directions</a></p>
+      </aside>
     </div>
   </section>
 
@@ -192,23 +200,6 @@
       </div>
     </div>
 
-    {%- if c.photos.size > 0 %}
-    <div class="wrap photos">
-      {%- for item in c.photos %}
-      {%- assign img = item.image | strip %}
-      {%- assign cap = item.caption | strip %}
-      {%- if img != "" %}
-      <figure>
-        <img src="{{ img | relative_url }}" alt="{{ cap | escape }}" width="1008" height="672" loading="lazy">
-        {%- if cap != "" %}
-        <figcaption>{{ cap }}</figcaption>
-        {%- endif %}
-      </figure>
-      {%- endif %}
-      {%- endfor %}
-    </div>
-    {%- endif %}
-
     <div class="wrap map">
       <iframe src="https://www.google.com/maps?q={{ map_q | url_encode }}&output=embed" title="Map of the office" loading="lazy" tabindex="-1"></iframe>
       <a href="{{ maps }}" target="_blank" rel="noopener" aria-label="Open the office in Google Maps"></a>
@@ -218,7 +209,7 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <img src="{{ '/images/logo-white.png' | relative_url }}" alt="{{ home.name }}" width="253" height="40">
+    <img src="{{ '/images/logo-white.png' | relative_url }}" alt="{{ home.name }}" width="224" height="40">
     <p>
       Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a>
       {%- if fax != "" %}<br>

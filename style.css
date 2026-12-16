@@ -282,14 +282,8 @@ a[href^="tel:"] {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 340px;
   align-items: center;
-  gap: var(--s6);
-  padding-block: 88px;
-}
-
-.hero-inner.has-photo {
-  grid-template-columns: minmax(0, 1fr) 380px;
   gap: 80px;
   padding-block: 72px 112px;
 }
@@ -352,16 +346,56 @@ a[href^="tel:"] {
   color: var(--ink);
 }
 
-.portrait {
-  margin: 0;
+/* hours and address at a glance, beside the welcome text */
+.visit-card {
+  padding: 28px 32px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-.portrait img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 12px;
+.visit-card h2 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--navy);
+}
+
+.visit-card h2 + * {
+  margin-top: 0;
+}
+
+.visit-card dl {
+  margin: 0 0 var(--s3);
+}
+
+.visit-card dl div + div {
+  margin-top: 10px;
+}
+
+.visit-card dt {
+  font-weight: 500;
+}
+
+.visit-card dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.visit-card p {
+  margin: 0 0 6px;
+  color: var(--ink-soft);
+}
+
+.visit-card p:last-child {
+  margin: 12px 0 0;
+}
+
+.visit-card a {
+  font-weight: 500;
 }
 
 /* sections */
@@ -505,36 +539,7 @@ a[href^="tel:"] {
   color: var(--blue-deep);
 }
 
-/* office photos and the map, under hours and location */
-
-.photos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--s4);
-  margin-top: var(--s6);
-}
-
-.photos figure {
-  margin: 0;
-}
-
-.photos figure:only-child {
-  max-width: 584px;
-}
-
-.photos img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  border-radius: var(--round);
-}
-
-.photos figcaption {
-  margin-top: 10px;
-  font-size: 15px;
-  color: var(--ink-soft);
-}
+/* the map, under hours and location */
 
 .map {
   position: relative;
@@ -643,7 +648,7 @@ a[href^="tel:"] {
     border-bottom: 1px solid var(--line);
   }
 
-  .hero-inner.has-photo {
+  .hero-inner {
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: var(--s5);
   }
@@ -663,15 +668,14 @@ a[href^="tel:"] {
     font-size: 17px;
   }
 
-  .hero-inner,
-  .hero-inner.has-photo {
+  .hero-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s5);
     padding-block: var(--s6);
   }
 
-  .portrait {
-    max-width: 320px;
+  .visit-card {
+    max-width: 420px;
   }
 
   .hero h1 {
@@ -702,11 +706,6 @@ a[href^="tel:"] {
 }
 
 @media (max-width: 600px) {
-  /* the stand-in photo only pushes the page down on a phone */
-  .portrait.is-filler {
-    display: none;
-  }
-
   .training {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s2);
@@ -758,8 +757,8 @@ a[href^="tel:"] {
     width: 100%;
   }
 
-  .portrait {
-    max-width: 260px;
+  .visit-card {
+    padding: 24px;
   }
 
   .section h2 {
@@ -804,8 +803,7 @@ a[href^="tel:"] {
   .header-call,
   .menu-button,
   .actions,
-  .portrait,
-  .photos,
+  .visit-card,
   .map,
   .forms {
     display: none;

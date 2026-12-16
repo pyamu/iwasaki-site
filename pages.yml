@@ -1,0 +1,166 @@
+media:
+  - name: images
+    label: Images
+    input: images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: forms
+    label: Patient forms
+    input: forms
+    output: /forms
+    extensions: [pdf]
+    rename: safe
+
+content:
+  - name: home
+    label: Top of page
+    type: file
+    path: _data/home.yml
+    operations: false
+    fields:
+      - name: notice
+        label: Notice
+        type: string
+        description: Shows in a blue bar across the very top of the page, for things like holiday closures. Leave it empty to hide the bar.
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: specialty
+        label: Line under the name
+        type: string
+      - name: headline
+        label: Big headline
+        type: string
+        description: Optional. Leave it empty to show the introduction as the big text at the top.
+      - name: intro
+        label: Short introduction
+        type: rich-text
+        description: A sentence or two at the top of the page, shown large when there's no headline. The call button and the forms link are added under it automatically. Office hours and the address show in a box beside it.
+      - name: accepting
+        label: Show the "Accepting new patients" line
+        type: boolean
+      - name: logo
+        label: Logo
+        type: image
+        options:
+          media: images
+        description: Her full logo, the J with her name. It shows at the top left of the page.
+
+  - name: about
+    label: About Dr. Iwasaki
+    type: file
+    path: _data/about.yml
+    operations: false
+    fields:
+      - name: bio
+        label: Bio
+        type: rich-text
+      - name: training
+        label: Education and training
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        description: Each entry is one row of the Education and training list, like Residency / Henry Ford Hospital, Detroit.
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: detail
+            label: Detail
+            type: string
+
+  - name: new_patients
+    label: New patients
+    type: file
+    path: _data/new_patients.yml
+    operations: false
+    fields:
+      - name: text
+        label: Text above the form buttons
+        type: rich-text
+        description: Only shows once at least one form is uploaded below.
+      - name: forms
+        label: Patient forms
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        description: Each form becomes its own button on the site. Patients click it to open the PDF and print it.
+        fields:
+          - name: label
+            label: Button text
+            type: string
+            description: For example "New patient registration" or "Medical history".
+          - name: file
+            label: PDF
+            type: file
+            options:
+              media: forms
+      - name: bring
+        label: Please bring
+        type: string
+        list: true
+        description: Each item finishes the sentence "Please bring ...", like "your photo ID". The site adds the commas and the "and".
+
+  - name: insurance
+    label: Insurance
+    type: file
+    path: _data/insurance.yml
+    operations: false
+    fields:
+      - name: text
+        label: Text
+        type: rich-text
+      - name: plans
+        label: Insurance plans accepted
+        type: string
+        list: true
+        description: Optional. One plan per line. The list only shows on the site once something is in it.
+
+  - name: contact
+    label: Hours and location
+    type: file
+    path: _data/contact.yml
+    operations: false
+    fields:
+      - name: hours
+        label: Office hours
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{days}'
+        fields:
+          - name: days
+            label: Days
+            type: string
+          - name: times
+            label: Hours
+            type: text
+            description: Put each time range on its own line, or just write Closed.
+      - name: phone
+        label: Phone
+        type: string
+      - name: fax
+        label: Fax
+        type: string
+      - name: address
+        label: Address
+        type: text
+        description: One line per row, like on an envelope. The map uses this address too.
+      - name: location_note
+        label: Note under the address
+        type: string
+      - name: closed_note
+        label: Midday closure note
+        type: string
+        description: Shows under the call button at the top and under the office hours. Leave it empty to hide it.
+      - name: map_address
+        label: Address for the map
+        type: string
+        description: What the map and the "Open in Google Maps" link search for. Street address only works best.
