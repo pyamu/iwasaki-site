@@ -5,6 +5,8 @@
 {%- assign newpt = site.data.new_patients -%}
 {%- assign ins = site.data.insurance -%}
 {%- assign c = site.data.contact -%}
+{%- assign logo = home.logo | strip -%}
+{%- if logo == "" %}{% assign logo = "/images/logo.png" %}{% endif -%}
 {%- assign notice = home.notice | strip -%}
 {%- assign fax = c.fax | strip -%}
 {%- assign note = c.location_note | strip -%}
@@ -38,188 +40,188 @@
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the main content</a>
+<a class="skip" href="#main">Skip to the main content</a>
 
-  {%- if notice != "" %}
-  <div class="notice">
-    <div class="wrap">{{ notice | markdownify | strip }}</div>
+{%- if notice != "" %}
+<div class="notice">
+  <div class="wrap">{{ notice | markdownify | strip }}</div>
+</div>
+{%- endif %}
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <img src="{{ logo | relative_url }}" alt="{{ home.name }}, {{ home.specialty }}" width="336" height="60">
+    </a>
+    <nav id="site-nav" aria-label="On this page">
+      <a href="#about">About</a>
+      <a href="#new-patients">New patients</a>
+      <a href="#insurance">Insurance</a>
+      <a href="#visit">Hours and location</a>
+    </nav>
+    <a class="btn btn-primary header-call" href="tel:+1{{ tel }}">Call {{ c.phone }}</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>
-  {%- endif %}
+</header>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="logo" href="{{ '/' | relative_url }}">
-        <img src="{{ '/images/logo.png' | relative_url }}" alt="{{ home.name }}, {{ home.specialty }}" width="336" height="60">
-      </a>
-      <nav id="site-nav" aria-label="On this page">
-        <a href="#about">About</a>
-        <a href="#new-patients">New patients</a>
-        <a href="#insurance">Insurance</a>
-        <a href="#visit">Hours and location</a>
-      </nav>
-      <a class="btn btn-primary header-call" href="tel:+1{{ tel }}">Call {{ c.phone }}</a>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-text">
-          {%- if headline != "" %}
-          <h1>{{ headline }}</h1>
-          <div class="lead">
-          {%- else %}
-          <h1 class="sr-only">{{ home.name }}, {{ home.specialty }}</h1>
-          <div class="lead lead-big">
-          {%- endif %}
-            {{ home.intro | markdownify | strip }}
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        {%- if headline != "" %}
+        <h1>{{ headline }}</h1>
+        <div class="lead">
+        {%- else %}
+        <h1 class="sr-only">{{ home.name }}, {{ home.specialty }}</h1>
+        <div class="lead lead-big">
+        {%- endif %}
+          {{ home.intro | markdownify | strip }}
+        </div>
+        {%- if home.accepting %}
+        <p class="accepting">Now accepting new patients</p>
+        {%- endif %}
+        <p class="actions">
+          <a class="btn btn-primary" href="tel:+1{{ tel }}">Call {{ c.phone }}</a>
+          <a class="btn btn-outline" href="#new-patients">New patient forms</a>
+        </p>
+        {%- if closed_note != "" %}
+        <p class="hero-note">{{ closed_note }}</p>
+        {%- endif %}
+      </div>
+      <aside class="visit-card" aria-label="Office hours and address">
+        <h2>Office hours</h2>
+        <dl class="card-hours">
+          {%- for row in c.hours %}
+          {%- assign times = row.times | strip | newline_to_br | strip_newlines | split: "<br />" %}
+          <div>
+            <dt>{{ row.days }}</dt>
+            <dd>{{ times | join: "<br>" }}</dd>
           </div>
-          {%- if home.accepting %}
-          <p class="accepting">Now accepting new patients</p>
-          {%- endif %}
-          <p class="actions">
-            <a class="btn btn-primary" href="tel:+1{{ tel }}">Call {{ c.phone }}</a>
-            <a class="btn btn-outline" href="#new-patients">New patient forms</a>
-          </p>
-          {%- if closed_note != "" %}
-          <p class="hero-note">{{ closed_note }}</p>
-          {%- endif %}
-        </div>
-        <aside class="visit-card" aria-label="Office hours and address">
-          <h2>Office hours</h2>
-          <dl class="card-hours">
-            {%- for row in c.hours %}
-            {%- assign times = row.times | strip | newline_to_br | strip_newlines | split: "<br />" %}
-            <div>
-              <dt>{{ row.days }}</dt>
-              <dd>{{ times | join: "<br>" }}</dd>
-            </div>
-            {%- endfor %}
-          </dl>
-          <h2>Address</h2>
-          <p>{{ address_lines | join: "<br>" }}</p>
-          <p><a href="{{ maps }}" target="_blank" rel="noopener">Get directions</a></p>
-        </aside>
-      </div>
-    </section>
+          {%- endfor %}
+        </dl>
+        <h2>Address</h2>
+        <p>{{ address_lines | join: "<br>" }}</p>
+        <p><a href="{{ maps }}" target="_blank" rel="noopener">Get directions</a></p>
+      </aside>
+    </div>
+  </section>
 
-    <section id="about" class="section">
-      <div class="wrap split">
-        <div class="split-side">
-          <h2>About Dr. Iwasaki</h2>
-          {{ about.bio | markdownify | strip }}
-        </div>
-        {%- if about.training.size > 0 %}
-        <div class="split-main">
-          <h3>Education and training</h3>
-          <dl class="training">
-            {%- for item in about.training %}
-            <div>
-              <dt>{{ item.label }}</dt>
-              <dd>{{ item.detail }}</dd>
-            </div>
-            {%- endfor %}
-          </dl>
-        </div>
+  <section id="about" class="section">
+    <div class="wrap split">
+      <div class="split-side">
+        <h2>About Dr. Iwasaki</h2>
+        {{ about.bio | markdownify | strip }}
+      </div>
+      {%- if about.training.size > 0 %}
+      <div class="split-main">
+        <h3>Education and training</h3>
+        <dl class="training">
+          {%- for item in about.training %}
+          <div>
+            <dt>{{ item.label }}</dt>
+            <dd>{{ item.detail }}</dd>
+          </div>
+          {%- endfor %}
+        </dl>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
+
+  <section id="new-patients" class="section tint">
+    <div class="wrap pair">
+      <div>
+        <h2>New patients</h2>
+        {%- if newpt.forms.size > 0 %}
+        {{ newpt.text | markdownify | strip }}
+        <ul class="forms">
+          {%- for form in newpt.forms %}
+          {%- assign pdf = form.file | strip %}
+          {%- if pdf != "" %}
+          <li><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ form.label | default: "New patient forms" }} (PDF)</a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+        {%- else %}
+        <p>Please come a few minutes early to your first appointment to fill out your new patient forms.</p>
+        {%- endif %}
+        {%- if newpt.bring.size > 0 %}
+        <p class="bring">Please bring
+          {%- for item in newpt.bring %}
+          {%- if forloop.first %} {% elsif forloop.last %} and {% else %}, {% endif %}{{ item | strip }}
+          {%- endfor %}.</p>
         {%- endif %}
       </div>
-    </section>
-
-    <section id="new-patients" class="section tint">
-      <div class="wrap pair">
-        <div>
-          <h2>New patients</h2>
-          {%- if newpt.forms.size > 0 %}
-          {{ newpt.text | markdownify | strip }}
-          <ul class="forms">
-            {%- for form in newpt.forms %}
-            {%- assign pdf = form.file | strip %}
-            {%- if pdf != "" %}
-            <li><a class="btn btn-primary" href="{{ pdf | relative_url }}" target="_blank" rel="noopener">{{ form.label | default: "New patient forms" }} (PDF)</a></li>
-            {%- endif %}
-            {%- endfor %}
-          </ul>
-          {%- else %}
-          <p>Please come a few minutes early to your first appointment to fill out your new patient forms.</p>
-          {%- endif %}
-          {%- if newpt.bring.size > 0 %}
-          <p class="bring">Please bring
-            {%- for item in newpt.bring %}
-            {%- if forloop.first %} {% elsif forloop.last %} and {% else %}, {% endif %}{{ item | strip }}
-            {%- endfor %}.</p>
-          {%- endif %}
-        </div>
-        <div id="insurance">
-          <h2>Insurance</h2>
-          {{ ins.text | markdownify | strip }}
-          {%- if ins.plans.size > 0 %}
-          <ul class="plans">
-            {%- for plan in ins.plans %}
-            <li>{{ plan }}</li>
-            {%- endfor %}
-          </ul>
-          {%- endif %}
-          <p>Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="visit" class="section">
-      <div class="wrap split">
-        <div class="split-side">
-          <h2>Hours and location</h2>
-          <p>To make an appointment, call <a href="tel:+1{{ tel }}">{{ c.phone }}</a>.</p>
-          <p class="address">{{ address_lines | join: "<br>" }}</p>
-          {%- if note != "" %}
-          <p class="note">{{ note }}</p>
-          {%- endif %}
-          {%- if fax != "" %}
-          <p>Fax {{ fax }}</p>
-          {%- endif %}
-          <p><a class="btn btn-outline" href="{{ maps }}" target="_blank" rel="noopener">Get directions</a></p>
-        </div>
-        <div class="split-main">
-          <h3>Office hours</h3>
-          <table class="hours" data-hours>
-            <tbody>
-              {%- for row in c.hours %}
-              {%- assign times = row.times | strip | newline_to_br | strip_newlines | split: "<br />" %}
-              <tr data-days="{{ row.days | escape }}">
-                <th scope="row">{{ row.days }}</th>
-                <td>{{ times | join: "<br>" }}</td>
-              </tr>
-              {%- endfor %}
-            </tbody>
-          </table>
-          {%- if closed_note != "" %}
-          <p class="note">{{ closed_note }}</p>
-          {%- endif %}
-        </div>
-      </div>
-
-      <div class="wrap map">
-        <iframe src="https://www.google.com/maps?q={{ map_q | url_encode }}&output=embed" title="Map of the office" loading="lazy" tabindex="-1"></iframe>
-        <a href="{{ maps }}" target="_blank" rel="noopener" aria-label="Open the office in Google Maps"></a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <img src="{{ '/images/logo-white.png' | relative_url }}" alt="{{ home.name }}" width="253" height="40">
-      <p>
-        Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a>
-        {%- if fax != "" %}<br>
-        Fax {{ fax }}
+      <div id="insurance">
+        <h2>Insurance</h2>
+        {{ ins.text | markdownify | strip }}
+        {%- if ins.plans.size > 0 %}
+        <ul class="plans">
+          {%- for plan in ins.plans %}
+          <li>{{ plan }}</li>
+          {%- endfor %}
+        </ul>
         {%- endif %}
-      </p>
+        <p>Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a></p>
+      </div>
     </div>
-    <div class="wrap footer-base">
-      <p>&copy; {{ site.time | date: "%Y" }} {{ home.name }}</p>
-      <p>Last updated {{ site.time | date: "%B %-d, %Y" }}</p>
+  </section>
+
+  <section id="visit" class="section">
+    <div class="wrap split">
+      <div class="split-side">
+        <h2>Hours and location</h2>
+        <p>To make an appointment, call <a href="tel:+1{{ tel }}">{{ c.phone }}</a>.</p>
+        <p class="address">{{ address_lines | join: "<br>" }}</p>
+        {%- if note != "" %}
+        <p class="note">{{ note }}</p>
+        {%- endif %}
+        {%- if fax != "" %}
+        <p>Fax {{ fax }}</p>
+        {%- endif %}
+        <p><a class="btn btn-outline" href="{{ maps }}" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+      <div class="split-main">
+        <h3>Office hours</h3>
+        <table class="hours" data-hours>
+          <tbody>
+          {%- for row in c.hours %}
+          {%- assign times = row.times | strip | newline_to_br | strip_newlines | split: "<br />" %}
+            <tr data-days="{{ row.days | escape }}">
+              <th scope="row">{{ row.days }}</th>
+              <td>{{ times | join: "<br>" }}</td>
+            </tr>
+          {%- endfor %}
+          </tbody>
+        </table>
+        {%- if closed_note != "" %}
+        <p class="note">{{ closed_note }}</p>
+        {%- endif %}
+      </div>
     </div>
-  </footer>
+
+    <div class="wrap map">
+      <iframe src="https://www.google.com/maps?q={{ map_q | url_encode }}&output=embed" title="Map of the office" loading="lazy" tabindex="-1"></iframe>
+      <a href="{{ maps }}" target="_blank" rel="noopener" aria-label="Open the office in Google Maps"></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <img src="{{ '/images/logo-white.png' | relative_url }}" alt="{{ home.name }}" width="224" height="40">
+    <p>
+      Phone <a href="tel:+1{{ tel }}">{{ c.phone }}</a>
+      {%- if fax != "" %}<br>
+      Fax {{ fax }}
+      {%- endif %}
+    </p>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ home.name }}</p>
+    <p>Last updated {{ site.time | date: "%B %-d, %Y" }}</p>
+  </div>
+</footer>
 
 </body>
 </html>
